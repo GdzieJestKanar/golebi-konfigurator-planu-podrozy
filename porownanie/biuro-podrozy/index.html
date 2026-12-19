@@ -179,7 +179,11 @@ section.pocztowka p{font-family:var(--sans);font-size:1.05rem;line-height:1.55;f
 .pocztowka-form button{min-height:46px;padding:10px 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .pocztowka-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media print{.pasek,nav.spis,.partnerzy,.cta,aside.plan,.plan-pasek,section.pocztowka,.gl-zgoda,a[download],nav.gora .linki,.plan-nav,.okruszki{display:none}}</style>
+@media print{.pasek,nav.spis,.partnerzy,.cta,aside.plan,.plan-pasek,section.pocztowka,.gl-zgoda,a[download],nav.gora .linki,.plan-nav,.okruszki{display:none}}#budzet input{width:7.3em;min-height:44px;font:inherit;font-size:16px;border:1px solid var(--ink-soft);border-radius:8px;padding:6px;color:var(--ink);background:var(--white)}
+#budzet input:user-invalid{outline:2px solid #963515}
+#budzet th[scope=row]{position:sticky;left:0;background:var(--white);white-space:normal;min-width:6em}
+#budzet [data-suma]{white-space:normal;font-weight:700}
+#budzet [role=status]{font-weight:700;color:var(--ink)}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gołębie Latają czy biuro podróży?","description":"Wycieczka z biura podróży (np. Itaka, Rainbow, TUI) czy wyjazd na własną rękę z planem od gołębi? Uczciwe porównanie: wygoda, elastyczność, ochrona i koszty.","inLanguage":"pl-PL","datePublished":"2026-10-04","dateModified":"2026-10-04","mainEntityOfPage":"https://golebielataja.pl/porownanie/biuro-podrozy/","image":"https://golebielataja.pl/img/razem.jpg","author":{"@type":"Organization","name":"Gołębie Latają","url":"https://golebielataja.pl/"},"publisher":{"@type":"Organization","name":"Gołębie Latają","url":"https://golebielataja.pl/","logo":{"@type":"ImageObject","url":"https://golebielataja.pl/img/golab-sygnet.svg"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy Gołębie Latają to biuro podróży?","acceptedAnswer":{"@type":"Answer","text":"Nie. Nie organizujemy imprez turystycznych i nie sprzedajemy pakietów. Przygotowujemy plan, a rezerwujesz sam."}},{"@type":"Question","name":"Czy na własną rękę jest taniej niż z biurem podróży?","acceptedAnswer":{"@type":"Answer","text":"Bywa taniej, bywa drożej. Zależy od terminu, kierunku i tego, czy w biurze trafisz promocję. Najwięcej zyskujesz poza szczytem sezonu i na kierunkach, gdzie biura mają mało ofert. Nie obiecujemy, że zawsze wyjdzie taniej."}},{"@type":"Question","name":"Co, jeśli lot zostanie odwołany?","acceptedAnswer":{"@type":"Answer","text":"Przy osobno kupionym locie działasz sam: masz prawa pasażera z rozporządzenia 261/2004 (zmiana trasy, zwrot, czasem odszkodowanie). Aplikacja pomaga to sprawdzić i napisać pismo do przewoźnika."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gołębie Latają","item":"https://golebielataja.pl/"},{"@type":"ListItem","position":2,"name":"Porównania","item":"https://golebielataja.pl/porownanie/"},{"@type":"ListItem","position":3,"name":"Gołębie Latają czy biuro podróży?","item":"https://golebielataja.pl/porownanie/biuro-podrozy/"}]}</script>
@@ -247,6 +251,17 @@ section.pocztowka p{font-family:var(--sans);font-size:1.05rem;line-height:1.55;f
 </tbody>
 </table></div>
 </section>
+<section id="budzet" hidden>
+<h2>Ile zapłacicie za cały wyjazd?</h2>
+<p>Porównaj ten sam termin, liczbę nocy i wyżywienie. Wpisz kwoty w złotych za całą grupę. Dopisz tylko koszty spoza ceny podstawowej, w tym ewentualną cenę planu. Obliczenia zostają w przeglądarce.</p>
+<label>Liczba osób <input type="number" min="1" max="999" step="1" required value="2"></label>
+<div class="przewin"><table class="ceny"><thead><tr><th scope="col">Koszt</th><th scope="col">Biuro podróży</th><th scope="col">Samodzielnie</th></tr></thead>
+<tbody><tr><th scope="row">Cena podstawowa</th><td><input aria-label="Biuro podróży · Cena podstawowa" data-opcja="0" type="number" min="0.01" max="9999999" step="0.01" required></td><td><input aria-label="Samodzielnie · Cena podstawowa" data-opcja="1" type="number" min="0.01" max="9999999" step="0.01" required></td></tr><tr><th scope="row">Bagaż</th><td><input aria-label="Biuro podróży · Bagaż" data-opcja="0" type="number" min="0" max="9999999" step="0.01" value="0"></td><td><input aria-label="Samodzielnie · Bagaż" data-opcja="1" type="number" min="0" max="9999999" step="0.01" value="0"></td></tr><tr><th scope="row">Transfery</th><td><input aria-label="Biuro podróży · Transfery" data-opcja="0" type="number" min="0" max="9999999" step="0.01" value="0"></td><td><input aria-label="Samodzielnie · Transfery" data-opcja="1" type="number" min="0" max="9999999" step="0.01" value="0"></td></tr><tr><th scope="row">Pozostałe dopłaty</th><td><input aria-label="Biuro podróży · Pozostałe dopłaty" data-opcja="0" type="number" min="0" max="9999999" step="0.01" value="0"></td><td><input aria-label="Samodzielnie · Pozostałe dopłaty" data-opcja="1" type="number" min="0" max="9999999" step="0.01" value="0"></td></tr>
+<tr><th scope="row">Razem / na osobę</th><td data-suma="Biuro podróży"></td><td data-suma="Samodzielnie"></td></tr></tbody></table></div>
+<p role="status"></p>
+</section>
+<script src="/budzet.js" defer></script>
+
 <section>
 <h2>Pytania i odpowiedzi</h2>
 <details><summary>Czy Gołębie Latają to biuro podróży?</summary><p>Nie. Nie organizujemy imprez turystycznych i nie sprzedajemy pakietów. Przygotowujemy plan, a rezerwujesz sam.</p></details>
@@ -311,7 +326,7 @@ section.pocztowka p{font-family:var(--sans);font-size:1.05rem;line-height:1.55;f
 <div><p class="tytul">Kiedy wolne</p><ul><li><a href="/majowka/">Majówka</a></li><li><a href="/wielkanoc/">Wielkanoc za granicą</a></li><li><a href="/boze-cialo/">Boże Ciało</a></li><li><a href="/ferie-zimowe/">Ferie zimowe</a></li><li><a href="/sylwester-za-granica/">Sylwester za granicą</a></li><li><a href="/swieta-w-cieple/">Święta w cieple</a></li><li><a href="/wakacje-z-dziecmi/">Wakacje z dziećmi</a></li><li><a href="/podroz-poslubna/">Podróż poślubna</a></li></ul></div>
 <div><p class="tytul">Przydatne</p><ul><li><a href="/aktualnosci/">Aktualności</a></li><li><a href="/poradniki/">Poradniki</a></li><li><a href="/porownanie/">Porównania</a></li><li><a href="/tanie-loty/">Tanie loty</a></li><li><a href="/okazje/">Okazje</a></li><li><a href="/prezent/">Voucher na podróż</a></li><li><a href="https://t.me/golebielataja" rel="noopener" target="_blank">Okazje lotnicze na Telegramie</a></li><li><a href="https://whatsapp.com/channel/0029VbDbtX0BadmVQgdIec2x" rel="noopener" target="_blank">Okazje na WhatsAppie</a></li><li><a href="/polityka-prywatnosci.html">Polityka prywatności</a></li><li><a href="/regulamin.html">Regulamin</a></li><li><a href="#zgoda" data-cookies="1">Ustawienia cookies</a></li></ul></div>
 </div>
-<p class="drobne">Strony odświeżamy codziennie, a ceny lotów odświeżają się same przy każdym wejściu. Stan na 16 grudnia 2026.</p>
+<p class="drobne">Strony odświeżamy codziennie, a ceny lotów odświeżają się same przy każdym wejściu. Stan na 19 grudnia 2026.</p>
 </footer>
 <div class="pasek"></div>
 <div class="plan-pasek" hidden><p>Plan podróży od 399 zł, propozycje w 48 h</p><a href="/nowy/start?z=porownanie" data-goatcounter-click="plan-pasek-porownanie">Zamów</a></div>

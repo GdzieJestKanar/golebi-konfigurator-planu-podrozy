@@ -5,8 +5,8 @@
   function pobierz(q, el, ramka) {
     fetch(API + '/okazje/fragment' + q, { credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (h) {
       if (h === null) return;
-      if (ramka) { if (h) { el.innerHTML = h; el.hidden = false; } return; }
-      if (h) { el.innerHTML = h; if (el === document.querySelector('[data-okazje-lista]')) filtr(el); }
+      if (ramka) { if (h && !el.querySelector('details[open]')) { el.innerHTML = h; el.hidden = false; } return; }
+      if (h && !el.querySelector('details[open]')) { el.innerHTML = h; if (el === document.querySelector('[data-okazje-lista]')) filtr(el); }
     }).catch(function () {});
   }
   /* Filtr lotniska i rodzaju na /okazje/: przyciski z tego, co jest na liście, najwyżej N kart na start. */
@@ -17,6 +17,29 @@
     if (!pole) return;
     var T; try { T = JSON.parse(pole.getAttribute('data-okazje-filtr')); } catch (e) { return; }
     var karty = [].slice.call(lista.querySelectorAll('article.okazja'));
+    var sortuj = document.querySelector('[data-sortuj]');
+    if (sortuj && karty.length) {
+      sortuj.parentNode.parentNode.hidden = false;
+      sortuj.onchange = function () { stan.wszystkie = false; filtr(lista); };
+      karty.forEach(function (k, i) {
+        if (!k.hasAttribute('data-nr')) k.setAttribute('data-nr', i);
+        var box = k.querySelector('[data-rabat]');
+        if (!box || !box.hidden) return;
+        box.hidden = false;
+        box.oninput = function () {
+          var v = {}, ok = true;
+          box.querySelectorAll('input').forEach(function (el) { ok = ok && el.validity.valid; v[el.dataset.pole] = el.valueAsNumber; });
+          var suma = v.osoby * v.baza + (v.nocleg || 0) + v.jedzenie + v.dodatki;
+          function kwota(n) { return ok ? n.toLocaleString('pl-PL', {minimumFractionDigits:2, maximumFractionDigits:2}) : '…'; }
+          box.querySelector('[data-suma]').textContent = kwota(suma);
+          box.querySelector('[data-osoba]').textContent = kwota(suma / v.osoby);
+        };
+        box.oninput();
+      });
+      var rabat = function (k) { var d = k.querySelector('[data-rabat]'); return d ? Number(d.dataset.rabat) : 0; };
+      karty.sort(function (a,b) { return (sortuj.checked && rabat(b) - rabat(a)) || Number(a.dataset.nr) - Number(b.dataset.nr); });
+      karty.forEach(function (k) { lista.appendChild(k); });
+    }
     var lotniska = [], typy = [];
     karty.forEach(function (k) {
       (k.getAttribute('data-z') || '').split(' ').forEach(function (z) { if (z && T.lotniska[z] && lotniska.indexOf(z) < 0) lotniska.push(z); });

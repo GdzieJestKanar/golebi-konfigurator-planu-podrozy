@@ -186,6 +186,7 @@ section.pocztowka p{font-family:var(--sans);font-size:1.05rem;line-height:1.55;f
 .g-cta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:20px 0 4px}.g-cta .przycisk{margin:0;font-size:1.08rem;min-height:52px;padding:12px 26px}
 .g-cta a.link{font-weight:800}
 .przycisk.g-dwie{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.2}.przycisk.g-dwie small{font-size:.8rem;font-weight:600;color:inherit}
+.g-wybor{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.g-wybor a{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid var(--navy);border-radius:24px;font-weight:700;color:var(--navy)}
 .g-hero .drobne{margin:10px 0 0}
 .g-list{position:relative;margin:0;padding:30px 28px 26px;border:9px solid transparent;border-radius:6px;background:linear-gradient(var(--white),var(--white)) padding-box,repeating-linear-gradient(135deg,var(--red) 0 12px,var(--white) 12px 19px,var(--navy) 19px 31px,var(--white) 31px 38px) border-box;box-shadow:4px 4px 0 var(--ink);transform:rotate(1.4deg)}
 .g-list blockquote{margin:0;padding-right:84px}.g-list blockquote p{font-family:var(--hand);font-size:1.7rem;line-height:1.22;font-weight:600;margin:0 0 8px;color:var(--ink)}
@@ -280,6 +281,7 @@ ol.g-kroki,.g-znaczki{grid-template-columns:1fr}.g-znaczki{gap:22px}.g-opinie,.g
 <div>
 <h1>Plan podróży na zamówienie. Propozycje w 48 godzin</h1>
 <p class="lead">Opowiadasz w dwie minuty, dokąd i jak chcesz jechać. My szukamy, liczymy i piszemy plan, który pasuje do Ciebie, a nie do katalogu biura podróży.</p>
+<div class="g-wybor"><a href="/gdzie-leciec/grudzien/" data-goatcounter-click="inspiracja-hero">Dokąd lecieć w tym miesiącu?</a><a href="/okazje/" data-goatcounter-click="okazje-hero">Zobacz najnowsze okazje</a></div>
 <p class="g-cta"><a class="przycisk g-dwie" href="/nowy/start?z=glowna" data-goatcounter-click="plan-hero-glowna"><span>Zamów plan podróży</span><small>od 399 zł, odpiszemy w 48 h</small></a><a class="link" href="/przykladowy-plan/" data-goatcounter-click="plan-przyklad-hero">Zobacz przykładowy plan: Kair, 5 dni</a></p>
 <p class="drobne">Płacisz dopiero na końcu: BLIK, karta albo Klarna. Konto nie jest potrzebne.</p>
 </div>
@@ -313,11 +315,18 @@ ol.g-kroki,.g-znaczki{grid-template-columns:1fr}.g-znaczki{gap:22px}.g-opinie,.g
 </div>
 <p><a class="przycisk jasny" href="/przykladowy-plan/" data-goatcounter-click="plan-przyklad-glowna">Obejrzyj cały plan, 16 stron</a></p>
 </section>
+<p class="dalej"><a href="#pakiety" data-goatcounter-click="plan-ceny-glowna">Ile kosztuje plan na mój wyjazd? Porównaj pakiety</a></p>
+<details><summary>Wolisz gotowy przewodnik po Kairze?</summary><p>Rozważamy wydanie na 5 dni za 39 zł. Obejrzyj bezpłatny przykład i daj znać, jeśli chcesz dostać wiadomość o premierze. Zgłoszenie jest niezobowiązujące.</p><a data-goatcounter-click="kair-39-zainteresowanie" href="mailto:lecimy@golebielataja.pl?subject=Interesuje%20mnie%20przewodnik%20po%20Kairze%20za%2039%20z%C5%82.%20Prosz%C4%99%20o%20wiadomo%C5%9B%C4%87%20o%20premierze.">Poproś o wiadomość o premierze</a></details>
 <section id="pakiety">
 <h2>Trzy znaczki do wyboru</h2>
 <p>Płacisz za plan na cały wyjazd, nie za osobę ani za dzień. BLIK, karta albo Klarna. Zwrot 100%, jeśli nie trafimy z propozycjami.</p>
+<details>
+<summary>Jak wybrać plan? Porównaj ceny i zakres</summary>
+<ul><li><a href="#pakiet-podstawowy" data-goatcounter-click="plan-porownaj-podstawowy-glowna">Podstawowy Lot · 399 zł</a><br>Dla tych, którzy chcą trafić z kierunkiem, a resztę lubią ogarnąć sami. </li><li><a href="#pakiet-kompletny" data-goatcounter-click="plan-porownaj-kompletny-glowna">Kompletny Lot · 899 zł</a><br>Dla tych, którzy chcą wsiąść do samolotu z gotowym planem i nie tracić urlopu na szukanie. </li><li><a href="#pakiet-premium" data-goatcounter-click="plan-porownaj-premium-glowna">Lot Premium · od 1 499 zł</a><br>Na podróż życia, miesiąc miodowy albo daleką egzotykę, kiedy chcesz mieć nas pod ręką. 1 499 zł przy wyjeździe do 10 dni, 1 899 zł przy dłuższym</li></ul>
+<p>Płacisz za przygotowanie planu. Bilety i noclegi rezerwujesz i opłacasz osobno.</p>
+</details>
 <div class="g-znaczki">
-<div>
+<div id="pakiet-podstawowy">
 <span class="nr">Znaczek № 1</span>
 <h3>Podstawowy Lot</h3>
 <p class="cena">399 zł</p>
@@ -326,7 +335,7 @@ ol.g-kroki,.g-znaczki{grid-template-columns:1fr}.g-znaczki{gap:22px}.g-opinie,.g
 
 <a class="przycisk jasny" href="/nowy/start?z=glowna&amp;pakiet=podstawowy" data-goatcounter-click="plan-pakiet-podstawowy-glowna">Wybieram Podstawowy Lot</a>
 </div>
-<div class="wyroznione"><span class="pigulka">Najczęściej wybierany</span>
+<div id="pakiet-kompletny" class="wyroznione"><span class="pigulka">Najczęściej wybierany</span>
 <span class="nr">Znaczek № 2</span>
 <h3>Kompletny Lot</h3>
 <p class="cena">899 zł</p>
@@ -335,7 +344,7 @@ ol.g-kroki,.g-znaczki{grid-template-columns:1fr}.g-znaczki{gap:22px}.g-opinie,.g
 
 <a class="przycisk" href="/nowy/start?z=glowna&amp;pakiet=kompletny" data-goatcounter-click="plan-pakiet-kompletny-glowna">Wybieram Kompletny Lot</a>
 </div>
-<div>
+<div id="pakiet-premium">
 <span class="nr">Znaczek № 3</span>
 <h3>Lot Premium</h3>
 <p class="cena">od 1 499 zł</p><p class="rozpiska">1 499 zł przy wyjeździe do 10 dni, 1 899 zł przy dłuższym</p>
@@ -429,7 +438,7 @@ ol.g-kroki,.g-znaczki{grid-template-columns:1fr}.g-znaczki{gap:22px}.g-opinie,.g
 <div><p class="tytul">Kiedy wolne</p><ul><li><a href="/majowka/">Majówka</a></li><li><a href="/wielkanoc/">Wielkanoc za granicą</a></li><li><a href="/boze-cialo/">Boże Ciało</a></li><li><a href="/ferie-zimowe/">Ferie zimowe</a></li><li><a href="/sylwester-za-granica/">Sylwester za granicą</a></li><li><a href="/swieta-w-cieple/">Święta w cieple</a></li><li><a href="/wakacje-z-dziecmi/">Wakacje z dziećmi</a></li><li><a href="/podroz-poslubna/">Podróż poślubna</a></li></ul></div>
 <div><p class="tytul">Przydatne</p><ul><li><a href="/aktualnosci/">Aktualności</a></li><li><a href="/poradniki/">Poradniki</a></li><li><a href="/porownanie/">Porównania</a></li><li><a href="/tanie-loty/">Tanie loty</a></li><li><a href="/okazje/">Okazje</a></li><li><a href="/prezent/">Voucher na podróż</a></li><li><a href="https://t.me/golebielataja" rel="noopener" target="_blank">Okazje lotnicze na Telegramie</a></li><li><a href="https://whatsapp.com/channel/0029VbDbtX0BadmVQgdIec2x" rel="noopener" target="_blank">Okazje na WhatsAppie</a></li><li><a href="/polityka-prywatnosci.html">Polityka prywatności</a></li><li><a href="/regulamin.html">Regulamin</a></li><li><a href="#zgoda" data-cookies="1">Ustawienia cookies</a></li></ul></div>
 </div>
-<p class="drobne">Strony odświeżamy codziennie, a ceny lotów odświeżają się same przy każdym wejściu. Stan na 16 grudnia 2026.</p>
+<p class="drobne">Strony odświeżamy codziennie, a ceny lotów odświeżają się same przy każdym wejściu. Stan na 19 grudnia 2026.</p>
 </footer>
 <div class="pasek"></div>
 <div class="plan-pasek" hidden><p>Plan podróży od 399 zł, propozycje w 48 h</p><a href="/nowy/start?z=glowna" data-goatcounter-click="plan-pasek-glowna">Zamów</a></div>
